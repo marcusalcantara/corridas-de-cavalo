@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Digite o nome do cavalo
+    <input type="text" id="ipt_nome"><br>
+
+    Quantos cavalos correrão:
+    <input type="number" id="ipt_cavalos">
+    <br>
+    Quantas voltas eles irão percorrer:
+    <input type="text" id="ipt_voltas">
+    <button onclick="percorrer()">percorrer</button>
+
+
+    <div id="div_msg"></div>
+</body>
+
+</html>
+<script>
+    let l
+    let listaCavalos = [];
+    function registrar() {
+        let cavalos = Number(ipt_cavalos.value);
+        let cavalo = []
+        cavalo.push(ipt_nome.value)
+        if (cavalo.length < cavalos) {
+            alert('A quantidade de cavalos não correspondem com os cavalos registrados')
+        } else {
+            function percorrer() {
+
+                div_msg.innerHTML = ``
+
+                let voltas = Number(ipt_voltas.value);
+
+
+                listaCavalos.push(push)
+                let tempoTotal1 = 0;
+                let tempoTotal2 = 0;
+                let tempoTotal3 = 0;
+
+
+
+                for (let i = 1; i <= voltas; i++) {
+                    div_msg.innerHTML += `Volta ${i}<br> <br>`
+                    for (let j = 1; j <= cavalos; j++) { /* ARRUMAR A LOGICA DO SEGUNDO FOR, APAGANDO AS FUNÇÕES DE MATH RANDOM PRE DEFINIDAS, definindo novas variaveis para math random e para tempo total, que se estabelecem com o for de cada cavalo */
+                        // let cavalo1 = Math.random() * 3 + 7;
+                        // let cavalo2 = Math.random() * 3 + 7;
+                        // let cavalo3 = Math.random() * 3 + 7;
+
+                        //     tempoTotal1 += cavalo1
+                        //     tempoTotal2 += cavalo2
+                        //     tempoTotal3 += cavalo3
+
+                        div_msg.innerHTML += `    
+            Cavalo ${j} - ${cavalo1.toFixed(2)} - ${tempoTotal1.toFixed(2)}`;
+                    }
+                }
+            }
+        }
+
+    }
+
+</script>
+
+
+
+
+
+<!-- 
+O turfe, da forma em que é conhecido hoje, surgiu na Inglaterra, por volta do século XVII.
+Para as competições, foram sendo selecionados cavalos com aptidão para corridas, incluindo animais trazidos do norte da África das raças berbere e árabe, que eram comprados ou tomados em batalhas.
+Cruzados com os melhores cavalos europeus, surgiu o cavalo puro sangue inglês de corrida, que praticamente domina a atividade turfística. [Wikipédia]
+
+
+Crie um programa onde cada cavalo terá de percorrer 7 (sete) voltas. Será o campeão quem completar as 7 voltas no menor tempo.
+
+O turfe deve conter 3 cavalos na corrida.
+Quando o turfe for iniciado, a cada volta, deve sortear um número aleatório para cada cavalo,ou seja, a cada volta será sorteado um número para cada cavalo.
+Esse número tem que estar entre 7,0 e 9,0 com uma casa decimal e ele será considerado como o tempo que o cavalo percorreu aquela volta.
+Ainda a cada volta, somar o número sorteado no tempo acumulado do cavalo e exibir na página o resultado do turfe, conforme tela abaixo, sendo que x,xx é o tempo que foi sorteado naquela volta para aquele cavalo e yy,yy é o tempo acumulado para aquele cavalo naquela volta.
+
+Turfe Amigo
+
+[ Dar a Largada ] ← botão para iniciar os sorteios
+
+
+Volta 01
+Cavalo 01 – x,xx – yy,yy – Cavalo 02 – x,xx – yy,yy – Cavalo 03 – x,xx – yy,yy
+
+Volta 02
+Cavalo 01 – x,xx – yy,yy – Cavalo02 – x,xx – yy,yy – Cavalo 03 – x,xx – yy,yy
+
+Volta 03
+Cavalo 01 – x,xx – yy,yy – Cavalo 02 – x,xx – yy,yy – Cavalo 03 – x,xx - yy.y
+
+Volta 04
+Cavalo01 – x,xx – yy,yy – Cavalo02 – x,xx – yy,yy - Cavalo03 – x,xx – yy,yy
+
+Volta 05
+Cavalo01 – x,xx – yy,yy – Cavalo02 – x,xx – yy,yy - Cavalo03 – x,xx – yy,yy
+
+Volta 06
+Cavalo01 – x,xx – yy,yy – Cavalo02 – x,xx – yy,yy - Cavalo03 – x,xx – yy,yy
+
+Volta 07
+Cavalo01 – x,xx – yy,yy – Cavalo02 – x,xx – yy,yy - Cavalo03 – x,xx – yy,yy -->

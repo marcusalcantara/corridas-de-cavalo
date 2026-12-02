@@ -8,65 +8,94 @@
 </head>
 
 <body>
-    Digite o nome do cavalo
-    <input type="text" id="ipt_nome"><br>
+    <h1>Turfe Amigo</h1>
 
-    Quantos cavalos correrão:
-    <input type="number" id="ipt_cavalos">
-    <br>
+    Quantos cavalos correrão (2 a 6):
+    <input type="number" id="ipt_cavalos"><br>
+
     Quantas voltas eles irão percorrer:
-    <input type="text" id="ipt_voltas">
-    <button onclick="percorrer()">percorrer</button>
+    <input type="number" id="ipt_voltas"><br><br>
 
+    Digite o nome do cavalo:
+    <input type="text" id="ipt_nome">
+    <button onclick="registrar()">Registrar</button>
+    <br><br>
+
+    <button onclick="largada()">Dar a Largada</button>
 
     <div id="div_msg"></div>
 </body>
 
 </html>
 <script>
-    let l
-    let listaCavalos = [];
+
+    let nomes = [];
+
     function registrar() {
-        let cavalos = Number(ipt_cavalos.value);
-        let cavalo = []
-        cavalo.push(ipt_nome.value)
-        if (cavalo.length < cavalos) {
-            alert('A quantidade de cavalos não correspondem com os cavalos registrados')
+        let nome = ipt_nome.value;
+
+        if (nome == '') {
+            alert('Digite o nome do cavalo');
+        } else if (nomes.length == 6) {
+            alert('O máximo de cavalos é 6');
         } else {
-            function percorrer() {
+            nomes.push(nome);
+            ipt_nome.value = '';
+            div_msg.innerHTML = `Cavalos registrados: ${nomes.length}`;
+        }
+    }
 
-                div_msg.innerHTML = ``
+    function largada() {
+        let cavalos = Number(ipt_cavalos.value);
+        let voltas = Number(ipt_voltas.value);
 
-                let voltas = Number(ipt_voltas.value);
+        if (cavalos < 2 || cavalos > 6) {
+            alert('A quantidade de cavalos deve ser de 2 a 6');
+        } else if (voltas <= 0) {
+            alert('A quantidade de voltas deve ser positiva');
+        } else if (cavalos != nomes.length) {
+            alert('A quantidade de cavalos não corresponde com os cavalos registrados');
+        } else {
+            div_msg.innerHTML = '';
 
+            let tempos = [];
+            for (let i = 0; i < cavalos; i++) {
+                tempos.push(0);
+            }
 
-                listaCavalos.push(push)
-                let tempoTotal1 = 0;
-                let tempoTotal2 = 0;
-                let tempoTotal3 = 0;
+            for (let volta = 1; volta <= voltas; volta++) {
+                div_msg.innerHTML += `<br>Volta ${volta}<br>`;
 
+                for (let j = 0; j < cavalos; j++) {
+                    let sorteio = Math.floor(Math.random() * 21 + 70) / 10;
+                    tempos[j] += sorteio;
 
+                    div_msg.innerHTML += `${nomes[j]} - ${sorteio.toFixed(2)} - ${tempos[j].toFixed(2)}<br>`;
+                }
+            }
 
-                for (let i = 1; i <= voltas; i++) {
-                    div_msg.innerHTML += `Volta ${i}<br> <br>`
-                    for (let j = 1; j <= cavalos; j++) { /* ARRUMAR A LOGICA DO SEGUNDO FOR, APAGANDO AS FUNÇÕES DE MATH RANDOM PRE DEFINIDAS, definindo novas variaveis para math random e para tempo total, que se estabelecem com o for de cada cavalo */
-                        // let cavalo1 = Math.random() * 3 + 7;
-                        // let cavalo2 = Math.random() * 3 + 7;
-                        // let cavalo3 = Math.random() * 3 + 7;
+            for (let i = 0; i < cavalos - 1; i++) {
+                for (let j = 0; j < cavalos - 1 - i; j++) {
+                    if (tempos[j] > tempos[j + 1]) {
+                        let auxTempo = tempos[j];
+                        tempos[j] = tempos[j + 1];
+                        tempos[j + 1] = auxTempo;
 
-                        //     tempoTotal1 += cavalo1
-                        //     tempoTotal2 += cavalo2
-                        //     tempoTotal3 += cavalo3
-
-                        div_msg.innerHTML += `    
-            Cavalo ${j} - ${cavalo1.toFixed(2)} - ${tempoTotal1.toFixed(2)}`;
+                        let auxNome = nomes[j];
+                        nomes[j] = nomes[j + 1];
+                        nomes[j + 1] = auxNome;
                     }
                 }
             }
+
+            div_msg.innerHTML += `<br>Pódio<br>`;
+            for (let i = 0; i < 3 && i < cavalos; i++) {
+                div_msg.innerHTML += `${i + 1}º lugar - ${nomes[i]} - ${tempos[i].toFixed(2)}<br>`;
+            }
+
+            nomes = [];
         }
-
     }
-
 </script>
 
 

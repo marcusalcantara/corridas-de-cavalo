@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turfe Amigo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">nk
+</head>
+
+<body>
+    <h1>Mine Turfe</h1>
+
+    <div id="div_painel">
+        Quantos cavalos correrão (2 a 6):
+        <input type="number" id="ipt_cavalos"><br>
+
+        Quantas voltas eles irão percorrer:
+        <input type="number" id="ipt_voltas"><br><br>
+
+        Digite o nome do cavalo:
+        <input type="text" id="ipt_nome">
+        <button onclick="registrar()">Registrar</button>
+        <br><br>
+
+        <button id="btn_largada" onclick="largada()">Dar a Largada</button>
+
+        <div id="div_msg"></div>
+    </div>
+
+    <div id="div_pista"></div>
+
+    <div id="div_podio"></div>
+
+    <div id="div_result"></div>
+</body>
+
+</html>
+<script>
+
+    let nomes = [];
+    let sprites = ['cavalo', 'porco', 'ovelha', 'vaca'];
+    let escala = 2; // quanto maior, mais rápida a corrida (menor = mais demorada)
+
+    let corredores = [];
+    let parciais = [];
+    let totais = [];
+    let totalVoltas = 0;
+    let chegaram = 0;
+
+    function registrar() {
+        let nome = ipt_nome.value;
+
+        if (nome == '') {
+            alert('Digite o nome do cavalo');
+        } else if (nomes.length == 6) {
+            alert('O máximo de cavalos é 6');
+        } else {
+            nomes.push(nome);
+            ipt_nome.value = '';
+            div_msg.innerHTML = `Cavalos registrados: ${nomes.length}`;
+        }
+    }
+
+    // parte da largura da pista que o animal já percorreu ao fim da volta k
+    function pos(k) {
+        return `(100% - var(--recuo)) * ${k / totalVoltas}`;
+    }
+
+    function largada() {
+        let cavalos = Number(ipt_cavalos.value);
+        let voltas = Number(ipt_voltas.value);
+
+        if (cavalos < 2 || cavalos > 6) {
+            alert('A quantidade de cavalos deve ser de 2 a 6');
+        } else if (voltas <= 0) {
+            alert('A quantidade de voltas deve ser positiva');
+        } else if (cavalos != nomes.length) {
+            alert('A quantidade de cavalos não corresponde com os cavalos registrados');
+        } else {
+            div_msg.innerHTML = '';
+            div_podio.innerHTML = '';
+            div_result.innerHTML = '';
+
+            corredores = nomes;
+            nomes = [];
+            parciais = [];
+            totais = [];
+            totalVoltas = voltas;
+            chegaram = 0;
+
+            for (let i = 0; i < cavalos; i++) {
+                parciais.push([]);
+                totais.push(0);
+
+                for (let volta = 0; volta < voltas; volta++) {
+                    let sorteio = Math.floor(Math.random() * 21 + 70) / 10;
+                    parciais[i].push(sorteio);
+                    totais[i] += sorteio;
+                }
+            }
+
+            // gera a pista dependendo da quantidade de animais
+            let pista = '<div class="regua">';
+            for (let k = 1; k <= voltas; k++) {
+                pista += `<span style="left: calc(var(--inicio) + var(--largura-animal) + ${pos(k)})">V${k}</span>`;
+            }
+            pista += '</div>';
+
+            // uma faixa por animal, com as marcas das voltas
+            for (let i = 0; i < cavalos; i++) {
+                pista += '<div class="faixa">';
+
+                for (let k = 1; k < voltas; k++) {
+                    pista += `<div class="marca" style="left: calc(var(--inicio) + var(--largura-animal) + ${pos(k)})"></div>`;
+                }
+
+                pista += `<div class="animal correndo" id="animal_${i}">
+                    <span class="nome">${corredores[i]}</span>
+                    <img src="assets/${sprites[i % sprites.length]}.png">
+                </div>`;
+
+                pista += '</div>';
+            }
+            div_pista.innerHTML = pista;
+
+            // força o navegador a desenhar a largada antes de começar a andar
+            let reflow = div_pista.offsetWidth;
+
+            for (let i = 0; i < cavalos; i++) {
+                correr(i, 1);
+            }
+        }
+    }
+
+    // anda uma volta; quando termina, começa a próxima
+    function correr(i, volta) {
+        let animal = document.getElementById(`animal_${i}`);
+
+        if (volta > totalVoltas) {
+            animal.classList.remove('correndo');
+            animal.classList.add('chegou');
+            chegaram++;
+
+            if (chegaram == corredores.length) {
+                mostrarResultado();
+            }
+        } else {
+            animal.style.transitionDuration = `${parciais[i][volta - 1] / escala}s`;
+            animal.style.left = `calc(var(--inicio) + ${pos(volta)})`;
+            animal.ontransitionend = function () {
+                correr(i, volta + 1);
+            };
+        }
+    }
+
+    function mostrarResultado() {
+        // estatísticas de cada volta
+        let acumulado = [];
+        for (let i = 0; i < corredores.length; i++) {
+            acumulado.push(0);
+        }
+
+        for (let volta = 0; volta < totalVoltas; volta++) {
+            div_result.innerHTML += `<br>Volta ${volta + 1}<br>`;
+
+            for (let i = 0; i < corredores.length; i++) {
+                acumulado[i] += parciais[i][volta];
+                div_result.innerHTML += `${corredores[i]} - ${parciais[i][volta].toFixed(2)} - ${acumulado[i].toFixed(2)}<br>`;
+            }
+        }
+
+        // ordena os animais pelo tempo total (guarda a posição de cada um)
+        let ordem = [];
+        for (let i = 0; i < corredores.length; i++) {
+            ordem.push(i);
+        }
+
+        for (let i = 0; i < ordem.length - 1; i++) {
+            for (let j = 0; j < ordem.length - 1 - i; j++) {
+                if (totais[ordem[j]] > totais[ordem[j + 1]]) {
+                    let aux = ordem[j];
+                    ordem[j] = ordem[j + 1];
+                    ordem[j + 1] = aux;
+                }
+            }
+        }
+
+        // pódio digitado e pódio visual
+        div_result.innerHTML += `<br>Pódio<br>`;
+
+        let podio = '';
+        for (let i = 0; i < 3 && i < ordem.length; i++) {
+            let c = ordem[i];
+
+            div_result.innerHTML += `${i + 1}º lugar - ${corredores[c]} - ${totais[c].toFixed(2)}<br>`;
+
+            podio += `<div class="degrau lugar${i + 1}">
+                <span>${corredores[c]}</span>
+                <img src="assets/${sprites[c % sprites.length]}.png">
+                <div class="bloco">
+                    <span class="medalha">${i + 1}</span>
+                    ${totais[c].toFixed(2)}
+                </div>
+            </div>`;
+        }
+        div_podio.innerHTML = podio;
+        div_podio.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>

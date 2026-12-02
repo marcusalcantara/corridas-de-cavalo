@@ -1,0 +1,397 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --largura-animal: 96px;
+    --altura-faixa: 124px;
+    --inicio: 36px;
+    --sobra-final: 36px;
+    --recuo: calc(var(--inicio) + var(--largura-animal) + var(--sobra-final));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px 64px;
+    min-height: 100vh;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 2.2;
+    color: #373737;
+    background: #2b2b2b url('assets/fundo.png') center / cover no-repeat fixed;
+    image-rendering: pixelated;
+}
+
+/* ---------- título ---------- */
+
+h1 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #e6e6e6;
+    text-shadow:
+        4px 4px 0 #3f3f3f,
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000;
+}
+
+/* ---------- painel (estilo inventário) ---------- */
+
+#div_painel,
+#div_pista,
+#div_podio,
+#div_result {
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#div_painel {
+    padding: 20px 24px 24px;
+    background: #c6c6c6;
+    border: 4px solid #000;
+    box-shadow:
+        inset 4px 4px 0 #fff,
+        inset -4px -4px 0 #555;
+}
+
+#div_msg {
+    margin-top: 12px;
+    color: #373737;
+}
+
+#div_msg:empty {
+    display: none;
+}
+
+/* ---------- campos ---------- */
+
+input {
+    margin: 4px 8px 4px 0;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #fff;
+    background: #000;
+    border: 2px solid #a0a0a0;
+    outline: 2px solid #000;
+    border-radius: 0;
+}
+
+input:focus {
+    border-color: #fff;
+    outline-color: #000;
+}
+
+input[type="number"] {
+    width: 96px;
+}
+
+input[type="text"] {
+    width: 260px;
+    max-width: 100%;
+}
+
+/* ---------- botões ---------- */
+
+button {
+    margin: 4px 0;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #3e3e3e;
+    background: #7d7d7d;
+    border: 2px solid #000;
+    border-radius: 0;
+    box-shadow:
+        inset 3px 3px 0 #b8b8b8,
+        inset -3px -3px 0 #555;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6f86c8;
+    box-shadow:
+        inset 3px 3px 0 #a9b8e6,
+        inset -3px -3px 0 #46568a;
+}
+
+button:active {
+    box-shadow:
+        inset 3px 3px 0 #555,
+        inset -3px -3px 0 #b8b8b8;
+}
+
+#btn_largada {
+    background: #5d9b3a;
+    box-shadow:
+        inset 3px 3px 0 #9fd37a,
+        inset -3px -3px 0 #3b6824;
+}
+
+#btn_largada:hover {
+    background: #6fb747;
+    box-shadow:
+        inset 3px 3px 0 #b6e895,
+        inset -3px -3px 0 #3f7a26;
+}
+
+#btn_largada:active {
+    box-shadow:
+        inset 3px 3px 0 #3b6824,
+        inset -3px -3px 0 #9fd37a;
+}
+
+/* ---------- pista de corrida ---------- */
+
+#div_pista {
+    margin-top: 28px;
+    overflow: hidden;
+    background: #000;
+    border: 4px solid #000;
+    box-shadow: 0 0 0 4px #5a5a5a;
+}
+
+#div_pista:empty {
+    display: none;
+}
+
+.faixa {
+    position: relative;
+    height: var(--altura-faixa);
+    border-bottom: 4px solid #000;
+
+    /* terra com blocos quadriculados */
+    background-color: #8a5a33;
+    background-image:
+        linear-gradient(45deg, rgba(0, 0, 0, 0.10) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.10) 75%),
+        linear-gradient(45deg, rgba(0, 0, 0, 0.10) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.10) 75%);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+}
+
+.faixa:last-child {
+    border-bottom: none;
+}
+
+/* grama no topo de cada faixa */
+.faixa::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 18px;
+    background: #5d9b3a;
+    border-bottom: 4px solid #3b6824;
+    background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 50%, transparent 50%);
+    background-size: 32px 100%;
+}
+
+/* linha de chegada quadriculada */
+.faixa::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 32px;
+    background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+    border-left: 4px solid #000;
+}
+
+/* ---------- animais ---------- */
+
+.animal {
+    position: absolute;
+    left: var(--inicio);
+    bottom: 6px;
+    width: var(--largura-animal);
+    z-index: 2;
+    /* a duração de cada volta vem do JS */
+    transition-property: left;
+    transition-timing-function: linear;
+}
+
+.animal img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+/* nome flutuando acima da cabeça (placa de nome do Minecraft) */
+.animal .nome {
+    position: relative;
+    left: 50%;
+    display: block;
+    width: max-content;
+    max-width: 150px;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    transform: translateX(-50%);
+    font-size: 8px;
+    line-height: 1.8;
+    text-align: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* pulinhos enquanto corre */
+.animal.correndo img {
+    animation: pulinho 0.3s steps(1, end) infinite;
+}
+
+.animal.chegou img {
+    animation: none;
+}
+
+@keyframes pulinho {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-6px); }
+}
+
+/* ---------- voltas dentro da pista ---------- */
+
+.regua {
+    position: relative;
+    height: 28px;
+    background: #2b2b2b;
+    border-bottom: 4px solid #000;
+}
+
+.regua span {
+    position: absolute;
+    top: 0;
+    padding-right: 6px;
+    transform: translateX(-100%);
+    font-size: 8px;
+    line-height: 28px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.marca {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    border-left: 4px dashed rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- pódio visual ---------- */
+
+#div_podio {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 20px 16px 0;
+    background: rgba(0, 0, 0, 0.6);
+    border: 4px solid #000;
+    box-shadow: inset 0 0 0 2px #5a5a5a;
+}
+
+#div_podio:empty {
+    display: none;
+}
+
+.degrau {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+    text-align: center;
+    font-size: 9px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+.degrau img {
+    width: 80px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.degrau .bloco {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    color: #373737;
+    text-shadow: none;
+    border: 4px solid #000;
+    border-bottom: none;
+}
+
+.medalha {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 50%;
+}
+
+/* ouro no meio, prata à esquerda, bronze à direita */
+.lugar1 { order: 2; }
+.lugar2 { order: 1; }
+.lugar3 { order: 3; }
+
+.lugar1 .bloco {
+    height: 150px;
+    background: #f5d442;
+    box-shadow: inset 4px 4px 0 #fff3a6, inset -4px 0 0 #b8940f;
+}
+.lugar1 .medalha { background: #ffd700; box-shadow: inset -3px -3px 0 #b8940f; }
+
+.lugar2 .bloco {
+    height: 110px;
+    background: #d8d8d8;
+    box-shadow: inset 4px 4px 0 #fff, inset -4px 0 0 #8e8e8e;
+}
+.lugar2 .medalha { background: #c0c0c0; box-shadow: inset -3px -3px 0 #8e8e8e; }
+
+.lugar3 .bloco {
+    height: 90px;
+    background: #c47b3f;
+    box-shadow: inset 4px 4px 0 #e6a56b, inset -4px 0 0 #8a5326;
+}
+.lugar3 .medalha { background: #cd7f32; box-shadow: inset -3px -3px 0 #8a5326; }
+
+/* ---------- resultado (caixa de chat do Minecraft) ---------- */
+
+#div_result {
+    margin-top: 28px;
+    padding: 14px 18px;
+    font-size: 10px;
+    line-height: 2.2;
+    color: #fff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    background: rgba(0, 0, 0, 0.75);
+    border: 4px solid #000;
+    box-shadow: inset 0 0 0 2px #5a5a5a;
+}
+
+#div_result:empty {
+    display: none;
+}
+
